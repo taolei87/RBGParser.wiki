@@ -75,7 +75,7 @@ This will run a standard model with regularization *C=1.0*, number of training i
 <br>
 ###### 3.4 Using Word Embeddings
 
-To add unsupervised word embeddings (word vectors) as auxiliary features to the parser. Use option "word-vector:WORD-VECTOR-FILE":
+To add unsupervised word embeddings (word vectors) as auxiliary features to the parser. Use option "*word-vector:example.embeddings*":
 ```
 java -classpath "bin:lib/trove.jar" -Xmx32000m \
   parser.DependencyParser \
