@@ -7,7 +7,7 @@ To compile the project, first do a "make" in directory lib/SVDLIBC to compile th
 
 ##### 2. Data Format
 
-We support CoNLL-2006 and CoNLL-2009 data formats, which describe a collection of annotated sentences (and the corresponding gold dependency structures). We assume the dependency trees can be <b>non-projective</b>. See more details of the format at [here](http://ilk.uvt.nl/conll/#dataformat) and [here](https://code.google.com/p/clearparser/wiki/DataFormat#CoNLL-X_format_%28conll%29). 
+We support CoNLL-2006 and CoNLL-2009 data formats, which describe a collection of annotated sentences (and the corresponding gold dependency structures). We assume the dependency trees can be <b>non-projective</b>. See [[format specifications|https://github.com/taolei87/RBGParser/wiki/Data-Format]] for more details.
 
 
 <br>
