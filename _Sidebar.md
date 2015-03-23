@@ -1,3 +1,2 @@
-[[Home|Home]]
-
-[[Quick Start|Quick Start]]
+* [[Home|Home]]
+* [[Quick Start|Quick Start]]
