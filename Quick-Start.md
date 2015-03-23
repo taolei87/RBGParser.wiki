@@ -33,10 +33,7 @@ java -classpath "bin:lib/trove.jar" -Xmx32000m \
 
 This will train a parser from the training data *example.train*, evaluate the parser on a dev set *example.dev*, save the dependency model to the file *example.model*, and output dependency predictions to the file *example.dev.out*.
 
-    
-    
-
-
+<br>
 ###### 3.2 Test a Parser
 
 To test a trained model, you could run the following command:
@@ -48,7 +45,7 @@ java -classpath "bin:lib/trove.jar" -Xmx32000m \
   output-file:example.test.out
 ```
 
-
+<br>
 ###### 3.3 More Options
 
 The parser will train a 3rd-order parser by default. To train a 1st-order (arc-based) model, run the parser like this:
@@ -75,8 +72,8 @@ java -classpath "bin:lib/trove.jar" -Xmx32000m \
 ```
 This will run a standard model with regularization *C=1.0*, number of training iteration *iters=5*, rank of the tensor *R=20*, number of threads in parallel *thread=4*, weight of the tensor component *gamma=0.3*, the number of adaptive hill-climbing restarts during testing *converge-test=50*, and no dependency arc pruning *pruning=false*. You may take a look at RBGParser/src/parser/Options.java to see a full list of possible options.
 
-
-###### 3.3 Using Word Embeddings
+<br>
+###### 3.4 Using Word Embeddings
 
 To add unsupervised word embeddings (word vectors) as auxiliary features to the parser. Use option "word-vector:WORD-VECTOR-FILE":
 ```
