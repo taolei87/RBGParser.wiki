@@ -45,7 +45,8 @@ export LD_LIBRARY_PATH="/path/to/rbg:${LD_LIBRARY_PATH}"
 
 After this, we can run the parser:
 ```
-java -classpath "bin:lib/trove.jar" -Xmx32000m parser.DependencyParser \
+java -classpath "bin:lib/trove.jar" -Xmx32000m \
+  parser.DependencyParser \
   model-file:example.model \
   train train-file:example.train \
   test test-file:example.test \
@@ -59,7 +60,8 @@ This will train a parser from the training data *example.train*, save the depend
 
 The parser will train a 3rd-order parser by default. To train a 1st-order (arc-based) model, run the parser like this:
 ```
-java -classpath "bin:lib/trove.jar" -Xmx32000m parser.DependencyParser \
+java -classpath "bin:lib/trove.jar" -Xmx32000m \
+  parser.DependencyParser \
   model-file:example.model \
   train train-file:example.train \
   test test-file:example.test \
@@ -69,7 +71,8 @@ The argument ``model:MODEL-TYPE'' specifies the model type (basic: 1st-order fea
 
 There are many other possible running options. Here is a more complicated example:
 ```
-java -classpath "bin:lib/trove.jar" -Xmx32000m parser.DependencyParser \
+java -classpath "bin:lib/trove.jar" -Xmx32000m \
+  parser.DependencyParser \
   model-file:example.model \
   train train-file:example.train \
   test test-file:example.test \
@@ -84,7 +87,8 @@ This will run a standard model with regularization *C=1.0*, number of training i
 
 To add unsupervised word embeddings (word vectors) as auxiliary features to the parser. Use option "word-vector:WORD-VECTOR-FILE":
 ```
-java -classpath "bin:lib/trove.jar" -Xmx32000m parser.DependencyParser \
+java -classpath "bin:lib/trove.jar" -Xmx32000m \
+  parser.DependencyParser \
   model-file:example.model \
   train train-file:example.train \
   test test-file:example.test \
