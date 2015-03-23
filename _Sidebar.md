@@ -1,3 +1,6 @@
 * [[Home|Home]]
 * [[Quick Start|Quick Start]]
-* [[Data Format|Data-format]]
+    + [[Compilation|Quick-Start#1-compilation]]
+    + [[Data format|Quick-Start#2-data-format]]
+    + [[Usage|Quick-Start#3-usage]]
+* [[More about Data format|Data-format]]
