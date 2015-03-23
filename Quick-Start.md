@@ -33,6 +33,9 @@ java -classpath "bin:lib/trove.jar" -Xmx32000m \
 
 This will train a parser from the training data *example.train*, evaluate the parser on a dev set *example.dev*, save the dependency model to the file *example.model*, and output dependency predictions to the file *example.dev.out*.
 
+    
+    
+
 
 ###### 3.2 Test a Parser
 
