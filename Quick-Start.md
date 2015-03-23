@@ -1,20 +1,20 @@
-##### 1. Compilation
+#### 1. Compilation
 
 To compile the project, first do a "make" in directory lib/SVDLIBC to compile the [SVD library](http://tedlab.mit.edu/~dr/SVDLIBC/). Next, make sure you have Java JDK installed on your machine and find the directory path of Java JNI include files. The directory should contains header files *jni.h* and *jni_md.h*. Take a look or directly use the shell script *make.sh* to compile the rest of the Java code. You have to replace the "jni_path" variable in *make.sh* with the correct JNI include path. Also, create a "bin" directory in the project directory before running *make.sh* script. 
 
 
 <br> 
 
-##### 2. Data Format
+#### 2. Data format
 
 We support CoNLL-2006 and CoNLL-2009 data formats, which describe a collection of annotated sentences (and the corresponding gold dependency structures). We assume the dependency trees can be <b>non-projective</b>. See [[format specifications|https://github.com/taolei87/RBGParser/wiki/Data-Format]] for more details.
 
 
 <br>
 
-##### 3. Usage
+#### 3. Usage
 
-###### 3.1 Train a Parser
+##### 3.1 Train a parser
 
 Take a look at *run.sh* as an example of running the parser. You could also run the parser as follows. The first thing is to add the RBGParser directory to the library path such that the parser can find the compiled jni library for SVD tensor intialization. Assuming the directory is "/path/to/rbg", this can be done by:
 ```
@@ -26,15 +26,13 @@ After this, we can run the parser:
 java -classpath "bin:lib/trove.jar" -Xmx32000m \
   parser.DependencyParser \
   model-file:example.model \
-  train train-file:example.train \
-  dev test-file:example.dev \
-  output-file:example.dev.out
+  train train-file:example.train
 ```
 
-This will train a parser from the training data *example.train*, evaluate the parser on a dev set *example.dev*, save the dependency model to the file *example.model*, and output dependency predictions to the file *example.dev.out*.
+This will train a parser (using default settings) from the training data *example.train* and save the dependency model to the file *example.model*.
 
 <br>
-###### 3.2 Test a Parser
+##### 3.2 Test a parser
 
 To test a trained model, you could run the following command:
 ```
@@ -46,7 +44,30 @@ java -classpath "bin:lib/trove.jar" -Xmx32000m \
 ```
 
 <br>
-###### 3.3 More Options
+##### 3.3 Tune a parser's speed
+Currently, RBGParser allows users to automatically tune its speed on a development set, without losing too much accuracy. This is simply achieved by adding options "*dev test-file:example.dev*".
+
+For example, during training just run:
+```
+java -classpath "bin:lib/trove.jar" -Xmx32000m \
+  parser.DependencyParser \
+  model-file:example.model \
+  train train-file:example.train \
+  dev test-file:example.dev
+```
+The parser will start a tuning procedure after the training is done.
+
+After training, run:
+```
+java -classpath "bin:lib/trove.jar" -Xmx32000m \
+  parser.DependencyParser \
+  model-file:example.model \
+  dev test-file:example.dev
+```
+Note that the parser will tune the model and **over-write** the model file.
+
+<br>
+##### 3.4 More options
 
 The parser will train a 3rd-order parser by default. To train a 1st-order (arc-based) model, run the parser like this:
 ```
@@ -73,7 +94,7 @@ java -classpath "bin:lib/trove.jar" -Xmx32000m \
 This will run a standard model with regularization *C=1.0*, number of training iteration *iters=5*, rank of the tensor *R=20*, number of threads in parallel *thread=4*, weight of the tensor component *gamma=0.3*, the number of adaptive hill-climbing restarts during testing *converge-test=50*, and no dependency arc pruning *pruning=false*. You may take a look at RBGParser/src/parser/Options.java to see a full list of possible options.
 
 <br>
-###### 3.4 Using Word Embeddings
+##### 3.5 Using word embeddings
 
 To add unsupervised word embeddings (word vectors) as auxiliary features to the parser. Use option "*word-vector:example.embeddings*":
 ```
