@@ -14,7 +14,7 @@ We support CoNLL-2006 and CoNLL-2009 data formats, which describe a collection o
 
 #### 3. Usage
 
-##### 3.1 Train a parser
+##### 3.1 Train a model
 
 Take a look at *run.sh* as an example of running the parser. You could also run the parser as follows. The first thing is to add the RBGParser directory to the library path such that the parser can find the compiled jni library for SVD tensor intialization. Assuming the directory is "/path/to/rbg", this can be done by:
 ```
@@ -29,10 +29,10 @@ java -classpath "bin:lib/trove.jar" -Xmx32000m \
   train train-file:example.train
 ```
 
-This will train a parser (using default settings) from the training data *example.train* and save the dependency model to the file *example.model*.
+This will train a model (using default settings) from the training data *example.train* and save the dependency model to the file *example.model*.
 
 <br>
-##### 3.2 Test a parser
+##### 3.2 Test a model
 
 To test a trained model, you could run the following command:
 ```
@@ -44,7 +44,7 @@ java -classpath "bin:lib/trove.jar" -Xmx32000m \
 ```
 
 <br>
-##### 3.3 Tune a parser's speed
+##### 3.3 Tune a model's speed
 Currently, RBGParser allows users to automatically tune its speed on a development set, without losing too much accuracy. This is simply achieved by adding options "*dev test-file:example.dev*".
 
 For example, during training just run:
