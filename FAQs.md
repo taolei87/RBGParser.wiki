@@ -1,7 +1,6 @@
 #### Frequently asked questions
   + [[Which model type (i.e. "basic", "standard" and "full") should I use?|FAQs#q1-which-model-type-ie-basic-standard-and-full--should-i-use]]
-  + [[How fast is a basic/standard/full model? Can I tune the speed?|FAQs#q2]]
-
+  + [[How fast is a basic/standard/full model? Can I tune the speed?|FAQs#q2-how-fast-is-a-basicstandardfull-model-can-i-tune-the-speed]]
 <br>
 <br>
 
@@ -20,3 +19,11 @@ Here are some options to obtain better parsing speed:
   2. use more threads in parallel for decoding (e.g. "**thread:6**")
   3. for standard/full model type, change the decoding converge threshold to trade-off between speed and accuracy (e.g. "**converge-test:k**"; k=1 is the fastest and other values in [20, 300] are also reasonable)
   4. use the basic model type (i.e. "**model:basic**")
+
+As a flavor of how fast a typical model is, the table below shows the parsing speed (tokens/sec) on the CoNLL-2008 English dataset, with an average sentence length 24:
+
+ Model setting  |  label:true  |  label:false
+--- | ---: | ---: 
+basic | 2,431 | 4,811 
+standard, thread:4, converge:30 | 1,468 | 2,298
+full, thread:4, converge:30 | 896 | 1,154
