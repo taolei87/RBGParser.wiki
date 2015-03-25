@@ -51,13 +51,13 @@ This will load the model, search the optimal threshold, and over-write the model
 The speed tuning procedure prints some information like the following:
 ```
  Tuning hill-climbing converge number on eval set...
-	converge=300	UAS=0.933531
-	converge=155	UAS=0.933133
-	converge=80	UAS=0.933551
-	converge=45	UAS=0.932753
-	converge=65	UAS=0.933113
-	converge=55	UAS=0.933093
-	converge=50	UAS=0.933113
+	converge=300    UAS=0.933531
+	converge=155    UAS=0.933133
+	converge=80     UAS=0.933551
+	converge=45     UAS=0.932753
+	converge=65     UAS=0.933113
+	converge=55     UAS=0.933093
+	converge=50     UAS=0.933113
  final converge=50
 ```
 The procedure does binary search to find a minimal converge value k with no more than 0.05% UAS decrease.
