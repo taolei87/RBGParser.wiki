@@ -2,7 +2,7 @@
   + [[Which model type (i.e. "basic", "standard" and "full") should I use?|FAQs#q1-which-model-type-ie-basic-standard-and-full--should-i-use]]
   + [[How fast is a basic/standard/full model? Can I tune the speed?|FAQs#q2-how-fast-is-a-basicstandardfull-model-can-i-tune-the-speed]]
   + [[I have a development set. Can I tune the performance?|FAQs#q3-i-have-a-development-set-can-i-tune-the-performance]]
-  + [[I see "Warning: couldn't find coarse POS map for this language" during training]]
+  + [[I see "Warning: couldn't find coarse POS map for this language" during training|FAQs#q4-i-see-warning-couldnt-find-coarse-pos-map-for-this-language-during-training]]
   + [[I see "Warning: unknow language" during training/testing]]
 <br>
 
@@ -72,7 +72,6 @@ The parser loads such mapping via option "*unimap-file:example.uni.map*". If it 
 
 The project directory */unimap/* contains such mappings for the CoNLL-2006 datasets and CoNLL-2008 English dataset. For example, here is a portion of the English mapping file */unimap/english08.uni.map*:
 ```
-...
 . .
 : .
 ? .
@@ -83,6 +82,5 @@ DT DET
 EX DET
 FW X
 IN ADP
-...
 ```
 The first tag in each line is a fine POS tag in original CoNLL annotations and the second tag is the corresponding universal tag.
