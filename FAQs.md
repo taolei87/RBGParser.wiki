@@ -38,9 +38,7 @@ full, thread:4, converge:30 | 896 | 1,154
 <br>
 
 ##### Q3: I have a development set. Can I tune the performance?
-**A:** Currently RBGParser doesn't provide an automatic procedure for tuning parsing accuracy (e.g. UAS). If you do want to tune the parsing accuracy (UAS), try to train different models with various *gamma* such as {0.1, 0.3, ..., 0.9 } and tensor rank *R* in such as { 30, 50, 70, ... }, and use the one with best UAS on the dev set.
-
-RBGParser can automatically *tune the parsing speed* for standard/full model type, by searching an optimal  decoding converge threshold. If you are to train a model, add arguments "*dev test-set:example.dev*" to enable speed tuning. The parser will tune the converge threshold right after the training is done. If you already trained a model, you can also tune the model via:
+**A:** RBGParser can automatically **tune the parsing speed** for standard/full model type, by searching an optimal  decoding converge threshold. If you are to train a model, add arguments "*dev test-set:example.dev*" to enable speed tuning. The parser will tune the converge threshold right after the training is done. If you already trained a model, you can also tune the model via:
 ```
 java -classpath "bin:lib/trove.jar" -Xmx32000m \
   parser.DependencyParser \
@@ -62,6 +60,8 @@ The speed tuning procedure prints some information like the following:
  final converge=50
 ```
 The procedure does binary search to find a minimal converge value k with no more than 0.05% UAS decrease.
+
+Currently RBGParser doesn't provide an automatic procedure to tune other hyper-parameters for parsing accuracy (UAS). If you do want to tune the parsing accuracy (UAS), try to train different models with various *gamma* such as {0.1, 0.3, ..., 0.9 } and tensor rank *R* in such as { 30, 50, 70, ... }, and use the one with best UAS on the dev set.
 
 =====
 <br>
