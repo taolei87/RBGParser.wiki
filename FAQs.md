@@ -2,7 +2,8 @@
   + [[Which model type (i.e. "basic", "standard" and "full") should I use?|FAQs#q1-which-model-type-ie-basic-standard-and-full--should-i-use]]
   + [[How fast is a basic/standard/full model? Can I tune the speed?|FAQs#q2-how-fast-is-a-basicstandardfull-model-can-i-tune-the-speed]]
   + [[I have a development set. Can I tune the performance?|FAQs#q3-i-have-a-development-set-can-i-tune-the-performance]]
-  + [[I see the warning "couldn't find coarse POS map for this language" during training]]
+  + [[I see "Warning: couldn't find coarse POS map for this language" during training]]
+  + [[I see "Warning: unknow language" during training/testing]]
 <br>
 
 ===========
