@@ -3,7 +3,7 @@
   + [[How fast is a basic/standard/full model? Can I tune the speed?|FAQs#q2-how-fast-is-a-basicstandardfull-model-can-i-tune-the-speed]]
   + [[I have a development set. Can I tune the performance?|FAQs#q3-i-have-a-development-set-can-i-tune-the-performance]]
   + [[I see "Warning: couldn't find coarse POS map for this language" during training|FAQs#q4-i-see-warning-couldnt-find-coarse-pos-map-for-this-language-during-training]]
-  + [[I see "Warning: unknow language" during training/testing]]
+  + [[I see "Warning: unknow language" during training/testing|FAQs#q5-i-see-warning-unknow-language-during-trainingtesting]]
 <br>
 
 ===========
@@ -66,7 +66,7 @@ Currently RBGParser doesn't provide an automatic procedure to tune other hyper-p
 =====
 <br>
 ##### Q4: I see "Warning: couldn't find coarse POS map for this language" during training
-*A:* RBGParser uses the POS map for mapping fine POS tags to a universal set of 13 core POS tags (e.g. *noun* and *verb*). Such core tags are used to created certain types of features (for example, a feature checks conjunction agreement in full model type).
+*A:* RBGParser uses the POS map for mapping fine POS tags to a universal set of 13 core POS tags (see [[this paper|http://petrovi.de/data/universal.pdf]]). Such core tags are used to created certain types of features (for example, a feature checks conjunction agreement in full model type).
 
 The parser loads such mapping via option "**unimap-file:example.uni.map**". If it fails or the mapping is not given, the parser instead uses **heuristic rules** to determine if a fine POS tag is *noun*, *verb*, *conjunction*, *punctuation*, *adposition* or *other tags*, and the warning is given. The heuristic rules looks for certain patterns in the POS tag string (e.g. a tag starts with "N" is assumed as a noun).
 
@@ -90,4 +90,4 @@ The first tag in each line is a fine POS tag in original CoNLL annotations and t
 ##### Q5: I see "Warning: unknow language" during training/testing
 *A:* RBGParser also looks for language name (e.g. "*arabic*") in the training file path. When this is available, it then adds a few language-specific features in *full* model type (e.g. features check coordinating structure or conjunction words). Otherwise, it prints out the warning. 
 
-This warning is mild and can be ignored. Also the language-specific features are hard-coded for CoNLL-2006 datasets, and may be incorrect if the annotations are different.
+This warning is mild and can be ignored. Also the language-specific features are hard-coded for CoNLL-2006 datasets, and may be incorrect if the annotations are different (for example, there are different ways to annotate coordination/conjunctions).
