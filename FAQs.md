@@ -65,3 +65,24 @@ Currently RBGParser doesn't provide an automatic procedure to tune other hyper-p
 
 =====
 <br>
+##### Q4: I see "Warning: couldn't find coarse POS map for this language" during training
+*A:* RBGParser uses the POS map for mapping fine POS tags to a universal set of 13 core POS tags (e.g. *noun* and *verb*). Such core tags are used to created certain types of features (for example, a feature checks conjunction agreement in full model type).
+
+The parser loads such mapping via option "*unimap-file:example.uni.map*". If it fails or the mapping is not given, the parser instead uses heuristic rules to determine if a fine POS tag is *noun*, *verb*, *conjunction*, *punctuation*, *adposition* or *other tags*, and the warning is given. The heuristic rules looks for certain patterns in the POS tag string (e.g. a tag starts with "N" is assumed as a noun).
+
+The project directory */unimap/* contains such mappings for the CoNLL-2006 datasets and CoNLL-2008 English dataset. For example, here is a portion of the English mapping file */unimap/english08.uni.map*:
+```
+...
+. .
+: .
+? .
+CC CONJ
+CD NUM
+CD|RB X
+DT DET
+EX DET
+FW X
+IN ADP
+...
+```
+The first tag in each line is a fine POS tag in original CoNLL annotations and the second tag is the corresponding universal tag.
