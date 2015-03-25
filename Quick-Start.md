@@ -45,9 +45,9 @@ java -classpath "bin:lib/trove.jar" -Xmx32000m \
 
 <br>
 ##### 3.3 Tune a model's speed
-Currently, RBGParser allows users to automatically tune its speed on a development set, without losing too much accuracy. This is simply achieved by adding options "*dev test-file:example.dev*".
+Currently, RBGParser allows users to automatically tune its speed on a development set, without losing too much accuracy. This is simply achieved by adding options "*dev test-file:example.dev*". See the [[FAQs|FAQs#q3-i-have-a-development-set-can-i-tune-the-performance]] for more details.
 
-For example, during training just run:
+For example, if you are to train a model, just run:
 ```
 java -classpath "bin:lib/trove.jar" -Xmx32000m \
   parser.DependencyParser \
@@ -57,7 +57,7 @@ java -classpath "bin:lib/trove.jar" -Xmx32000m \
 ```
 The parser will start a tuning procedure after the training is done.
 
-After training, run:
+If you already have a trained model, then run:
 ```
 java -classpath "bin:lib/trove.jar" -Xmx32000m \
   parser.DependencyParser \
